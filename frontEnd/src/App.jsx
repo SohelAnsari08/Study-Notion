@@ -21,6 +21,10 @@ import { useSelector } from "react-redux";
 import { useEffect } from "react";
 import {ACCOUNT_TYPE} from "./utils/constants"
 import AddCourse from "./components/core/Dashboard/AddCourse/Index";
+import MyCourses from "./components/core/Dashboard/MyCourse";
+import EditCourse from "./components/core/Dashboard/EditCourse";
+import Catalog from "./pages/Catalog";
+import CourseDetails from "./pages/CourseDetails";
 
 const App = () => {
 
@@ -40,20 +44,8 @@ const App = () => {
             <Routes>
                 {/* Main Pages */}
                 <Route path="/" element={<Home/>} />
-
-                <Route
-                    path="/about"
-                    element={
-                        <Aboutus/>
-                    }
-                />
-
-                <Route
-                    path="/contact"
-                    element={
-                        <Contact/>
-                    }
-                />
+                <Route path="/about" element={<Aboutus/>}/>
+                <Route path="/contact" element={<Contact />} />
 
                 {/* Auth Pages */}
                 <Route 
@@ -72,6 +64,9 @@ const App = () => {
                         </OpenRoute>
                     } 
                 />
+
+                <Route path="catalog/:catalogName" element={<Catalog />} />
+                <Route path="courses/:coursesid" element={<CourseDetails/>} />
                 <Route 
                     path="/forgot-password" 
                     element={
@@ -126,7 +121,11 @@ const App = () => {
                         user?.accountType === ACCOUNT_TYPE.INSTRUCTOR && (
                             <>
                                 <Route path="/dashboard/add-course" element={<AddCourse/> }/>
-                    
+                                <Route path="/dashboard/my-courses" element={<MyCourses/>} />
+                                <Route
+                                    path="dashboard/edit-course/:courseId"
+                                    element={<EditCourse />}
+                                />
                             </>
                         )
                     }

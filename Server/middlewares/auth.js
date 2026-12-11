@@ -12,6 +12,7 @@ exports.auth = async(req, res, next) => {
 
         // validation
         if(!token){
+            console.log("Token missing");
             return res.status(401).json({
                 success: false,
                 message: "Token Missing"
@@ -21,7 +22,7 @@ exports.auth = async(req, res, next) => {
         // verify token
         try{
             const payLoad = jwt.verify(token, process.env.JWT_SECRET);
-
+            console.log("Token Verified");
             req.user = payLoad;
         } catch(error){
             console.log("Error in verifying Token:", error);

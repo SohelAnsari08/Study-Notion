@@ -1,7 +1,9 @@
 import React, { Fragment } from "react";
 import { FaCheck } from "react-icons/fa";
 import { useSelector } from "react-redux";
-import CourseInformation from "./CourseInformation";
+import CourseInformation from "./CourseInformation/CourseInformation";
+import CourseBuilderForm from "./CourseBuilder/CourseBuilderForm";
+import PublishCourse from "./PublishCourse";
 
 const RenderSteps = () => {
     const { step } = useSelector((state) => state.course);
@@ -44,8 +46,8 @@ const RenderSteps = () => {
             </div>
             <div className="mt-10"></div>
             {step === 1 && <CourseInformation />}
-            {/* {step === 2} && <CourseBuilderForm/>
-            {step === 3} && <PublishCourse/> */}
+            {step === 2 && <CourseBuilderForm/>}
+            {step === 3 && <PublishCourse/>}
         </>
     );
 };

@@ -2,8 +2,10 @@ const express = require("express");
 const router = express.Router();
 
 // import controller from courses
-const {createCourse, getAllCourses, getCoursesDetails} = require("../controllers/Course");
+const {createCourse, getAllCourses, getCoursesDetails,editCourse,deleteCourse,getFullCourseDetails,getInstructorCourses} = require("../controllers/Course");
 
+// import course progeress
+const {updateCourseProgress} = require("../controllers/CourseProgress");
 
 // import categories controller
 const {createCategory, getAllCategory, categoryPageDetails} =  require("../controllers/Category");
@@ -36,6 +38,16 @@ router.post("/createCourse", auth, isInstructor, createCourse)
 router.get("/getAllCourses", getAllCourses)
 // Get Details for a Specific one Courses
 router.post("/getCourseDetails", getCoursesDetails)
+// get full course detail
+router.post("/getFullCourseDetails",auth,getFullCourseDetails);
+// edit course
+router.post("/editCourse",auth,isInstructor,editCourse);
+//delete course
+router.delete("/deleteCourse",auth,isInstructor,deleteCourse);
+// update course progress
+router.post("/updateCourseProgress", auth, isStudent, updateCourseProgress);
+// get instructor course
+router.get("/getInstructorCourses",auth,isInstructor,getInstructorCourses);
 
 //                                    *Section*
 //Add a Section to a Course

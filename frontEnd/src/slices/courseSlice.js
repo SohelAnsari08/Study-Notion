@@ -2,11 +2,12 @@ import { createSlice } from "@reduxjs/toolkit"
 
 const initialState = {
   step: 1,
-  course: null,
+  course: {
+    courseContent: [],
+  },
   editCourse: false,
   paymentLoading: false,
 }
-
 const courseSlice = createSlice({
   name: "course",
   initialState,

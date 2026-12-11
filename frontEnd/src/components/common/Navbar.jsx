@@ -64,7 +64,7 @@ const Navbar = () => {
                                                     <p>{link.title}</p>
                                                     <IoIosArrowDown/>
 
-                                                    <div className="invisible absolute left-[50%]  translate-x-[-50%] translate-y-[73%]
+                                                    <div className="invisible absolute left-[50%]  translate-x-[-50%] translate-y-[56%]
                                                     flex  flex-col gap-5 bg-richblack-5 rounded-md p-4 text-richblack-900
                                                      opacity-0 transition-all duration-200 group-hover:visible group-hover:opacity-100
                                                      lg:w-[300px] z-10">

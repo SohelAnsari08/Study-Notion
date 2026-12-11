@@ -67,6 +67,7 @@ exports.categoryPageDetails = async(req, res) => {
                                         .exec();
         // validation
         if(!selectedCourse){
+            console.log("DATA not found");
             return res.status(404).json({
                 success:false,
                 message:"Data not found"
@@ -81,11 +82,11 @@ exports.categoryPageDetails = async(req, res) => {
         // Get top-selling courses across all categories
         const allCategories = await Category.find()
         .populate({
-            path: "courses",
+            path: "course",
             match: { status: "Published" },
         })
         .exec()
-        const allCourses = allCategories.flatMap((category) => category.courses)
+        const allCourses = allCategories.flatMap((category) => category.course)
         const mostSellingCourses = allCourses
         .sort((a, b) => b.sold - a.sold)
         .slice(0, 10)
@@ -93,19 +94,22 @@ exports.categoryPageDetails = async(req, res) => {
         //send response
         return res.status(200).json({
             success:true,
-            data:[
+            data:{
                 selectedCourse,
                 differentCategories,
                 mostSellingCourses
-            ]
+            }
         })
 
     }catch(error){
         console.log("Error in categorty page Details: ",error);
         return res.status(500).json({
             success:false,
-            message: "Error in categorty page Details"  
+            message: "Error in categorty page Details" ,
+            Error: error.message 
         });
     }
 }
+
+
 

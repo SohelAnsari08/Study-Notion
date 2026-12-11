@@ -7,9 +7,10 @@ exports.createSection = async(req, res) => {
     try{
         // data fetch
         const {sectionName, courseId} = req.body;
-
+        
         // data validation
         if(!sectionName || !courseId){
+            console.log("Missing Data");
             return res.status(400).json({
                 success: false,
                 message:"All fields required"

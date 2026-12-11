@@ -6,7 +6,8 @@ const {
   updateProfile,
   getAllUserDetails,
   updateProfilePicture,
-  getEnrolledCourses
+  getEnrolledCourses,
+  instructorDashboard
 } = require("../controllers/Profile")
 
 
@@ -15,12 +16,13 @@ const { auth, isInstructor, isStudent, isAdmin } = require("../middlewares/auth"
 // ********************************************************************************************************
 //                                      Profile routes
 // ********************************************************************************************************
-// Delet User Account
+// Delete User Account
 router.delete("/deleteProfile",auth,  deleteAccount);
 router.put("/updateProfile", auth, updateProfile);
 router.get("/getUserDetails", auth, getAllUserDetails);
 router.put("/updateProfilePic",auth, updateProfilePicture);
 router.get("/getUserEnrolledCourses", auth, getEnrolledCourses);
+router.get("/instructorDashboard",auth,isInstructor,instructorDashboard);
 
 module.exports = router;
 

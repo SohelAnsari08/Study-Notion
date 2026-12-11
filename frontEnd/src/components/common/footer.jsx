@@ -1,12 +1,14 @@
-
-import Logo from "../../assets/Logo/Logo-Full-Light.png";
-import FooterSubHeading from "../core/Footer/footerSubHeading";
-import FooterTag from "../core/Footer/footerTag";
-import { FaFacebook, FaGoogle, FaTwitter, FaYoutube } from "react-icons/fa";
+import React from "react";
 import { FooterLink2 } from "../../data/footer-links";
+import { Link } from "react-router-dom";
+
+// Images
+import Logo from "../../assets/Logo/Logo-Full-Light.png";
+
+// Icons
+import { FaFacebook, FaGoogle, FaTwitter, FaYoutube } from "react-icons/fa";
 
 const BottomFooter = ["Privacy Policy", "Cookie Policy", "Terms"];
-const Company = ["About","Careers", "Affliates"]
 const Resources = [
   "Articles",
   "Blog",
@@ -20,162 +22,161 @@ const Resources = [
 const Plans = ["Paid memberships", "For students", "Business solutions"];
 const Community = ["Forums", "Chapters", "Events"];
 
-
 const Footer = () => {
-
-    function fgh(){
-        Company.map( (element) => {
-            console.log(element);
-        })
-    }
-
-    return(
-        // Footer Section
-        <div className="bg-richblack-800">
-
-            <div className="w-11/12 mx-auto pb-4 mb-7  p-[56px] flex flex-row gap-5 border-b border-richblack-600">
-                {/* Left Part */}
-                <div className="flex justify-between pr-[5rem]  w-[50%] border-r border-richblack-600">
-
-                    {/* Column 1 */}
-                    <div className="flex w-[30%] flex-col gap-3">
-                        <img src={Logo} alt="logo" className="object-contain w-[205px]"/>
-
-                        <FooterSubHeading>Company</FooterSubHeading>
-
-                        <div className="flex flex-col gap-2"> 
-                            {
-                                Company.map( (element,index) => {
-                                    return(
-                                        <FooterTag key={index} tagDetails={element} toLink={`/${element.toLowerCase()}`}/>
- 
-                                    )
-                                })
-                            }
-                        </div>
-
-                        <div className="flex gap-3 text-richblack-400 text-lg">
-                            <FaFacebook/>
-                            <FaGoogle/>
-                            <FaTwitter/>
-                            <FaYoutube/>
-                        </div>
-
+  return (
+    <div className="bg-richblack-800 ">
+      <div className="flex lg:flex-row gap-8 items-center justify-between w-11/12 max-w-maxContent text-richblack-400 leading-6 mx-auto relative py-14">
+        <div className="border-b w-[100%] flex flex-col lg:flex-row pb-5 border-richblack-700">
+          {/* Section 1 */}
+          <div className="lg:w-[50%] flex flex-wrap flex-row justify-between lg:border-r lg:border-richblack-700 pl-3 lg:pr-5 gap-3">
+            <div className="w-[30%] flex flex-col gap-3 lg:w-[30%] mb-7 lg:pl-0">
+              <img src={Logo} alt="" className="object-contain" />
+              <h1 className="text-richblack-50 font-semibold text-[16px]">
+                Company
+              </h1>
+              <div className="flex flex-col gap-2">
+                {["About", "Careers", "Affiliates"].map((ele, i) => {
+                  return (
+                    <div
+                      key={i}
+                      className="text-[14px] cursor-pointer hover:text-richblack-50 transition-all duration-200"
+                    >
+                      <Link to={ele.toLowerCase()}>{ele}</Link>
                     </div>
-                    
-                    {/* Column 1 */}
-                    <div className="flex flex-col gap-3">
-                        <FooterSubHeading>Resources</FooterSubHeading>
-
-                        <div className="flex flex-col gap-2"> 
-                            {
-                                Resources.map( (element,index) => {
-                                    return(
-                                        <FooterTag key={index} tagDetails={element} toLink={`/${element.toLowerCase()}`}/>
- 
-                                    )
-                                })
-                            }
-                        </div>
-
-                        <div className="flex flex-col gap-3 mt-[20px]">
-                            <FooterSubHeading>Support</FooterSubHeading>
-                            <div>
-                                <FooterTag tagDetails={"Help Center"} toLink={"/help-center"}/>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    {/* Column 3 */}
-                    <div className="flex flex-col gap-8">
-                            <div className="flex flex-col gap-3">
-                                <FooterSubHeading>Plans</FooterSubHeading>
-
-                                <div className="flex flex-col gap-2">
-                                    {
-                                        Plans.map( (element,index) => {
-                                            return(
-                                                <FooterTag key={index} tagDetails={element} toLink={`/${element.toLowerCase()}`}/>
-                                            )
-                                        })
-                                    }
-                                </div>
-
-                            </div>
-
-                            <div className="flex flex-col gap-3">
-                                <FooterSubHeading>Community</FooterSubHeading>
-
-                                <div className="flex flex-col gap-2">
-                                    {
-                                        Community.map( (element,index) => {
-                                            return(
-                                                <FooterTag key={index} tagDetails={element} toLink={`/${element.toLowerCase()}`}/>
-                                            )
-                                        })
-                                    }
-                                </div>
-                            </div>
-                    </div>
-                </div>
-
-                {/* Right Part */}
-                <div className="flex justify-between pr-[3rem] pl-3  w-[50%]">
-
-                    {/* column 1 */}
-                    <div className="flex flex-col gap-3">
-                        <FooterSubHeading>{FooterLink2[0].title}</FooterSubHeading>
-
-                        <div className="flex flex-col gap-2"> 
-                            {
-                                FooterLink2[0].links.map( (element,index) => {
-                                    return(
-                                        <FooterTag key={index} tagDetails={element.title} toLink={element.link}/>
- 
-                                    )
-                                })
-                            }
-                        </div>
-                    </div>
-
-                    {/* Column 2 */}
-                    <div className="flex flex-col gap-3">
-                        <FooterSubHeading>{FooterLink2[1].title}</FooterSubHeading>
-
-                        <div className="flex flex-col gap-2"> 
-                            {
-                                FooterLink2[1].links.map( (element,index) => {
-                                    return(
-                                        <FooterTag key={index} tagDetails={element.title} toLink={element.link}/>
- 
-                                    )
-                                })
-                            }
-                        </div>
-                    </div>
-
-                    {/* Column 3 */}
-                    <div className="flex flex-col gap-3">
-                        <FooterSubHeading>{FooterLink2[2].title}</FooterSubHeading>
-
-                        <div className="flex flex-col gap-2"> 
-                            {
-                                FooterLink2[2].links.map( (element,index) => {
-                                    return(
-                                        <FooterTag key={index} tagDetails={element.title} toLink={element.link}/>
- 
-                                    )
-                                })
-                            }
-                        </div>
-                    </div>
-
-                </div>
-
+                  );
+                })}
+              </div>
+              <div className="flex gap-3 text-lg">
+                <FaFacebook />
+                <FaGoogle />
+                <FaTwitter />
+                <FaYoutube />
+              </div>
+              <div></div>
             </div>
 
+            <div className="w-[48%] lg:w-[30%] mb-7 lg:pl-0">
+              <h1 className="text-richblack-50 font-semibold text-[16px]">
+                Resources
+              </h1>
+
+              <div className="flex flex-col gap-2 mt-2">
+                {Resources.map((ele, index) => {
+                  return (
+                    <div
+                      key={index}
+                      className="text-[14px] cursor-pointer hover:text-richblack-50 transition-all duration-200"
+                    >
+                      <Link to={ele.split(" ").join("-").toLowerCase()}>
+                        {ele}
+                      </Link>
+                    </div>
+                  );
+                })}
+              </div>
+
+              <h1 className="text-richblack-50 font-semibold text-[16px] mt-7">
+                Support
+              </h1>
+              <div className="text-[14px] cursor-pointer hover:text-richblack-50 transition-all duration-200 mt-2">
+                <Link to={"/help-center"}>Help Center</Link>
+              </div>
+            </div>
+
+            <div className="w-[48%] lg:w-[30%] mb-7 lg:pl-0">
+              <h1 className="text-richblack-50 font-semibold text-[16px]">
+                Plans
+              </h1>
+
+              <div className="flex flex-col gap-2 mt-2">
+                {Plans.map((ele, index) => {
+                  return (
+                    <div
+                      key={index}
+                      className="text-[14px] cursor-pointer hover:text-richblack-50 transition-all duration-200"
+                    >
+                      <Link to={ele.split(" ").join("-").toLowerCase()}>
+                        {ele}
+                      </Link>
+                    </div>
+                  );
+                })}
+              </div>
+              <h1 className="text-richblack-50 font-semibold text-[16px] mt-7">
+                Community
+              </h1>
+
+              <div className="flex flex-col gap-2 mt-2">
+                {Community.map((ele, index) => {
+                  return (
+                    <div
+                      key={index}
+                      className="text-[14px] cursor-pointer hover:text-richblack-50 transition-all duration-200"
+                    >
+                      <Link to={ele.split(" ").join("-").toLowerCase()}>
+                        {ele}
+                      </Link>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+
+          {/* Section 2 */}
+          <div className="lg:w-[50%] flex flex-wrap flex-row justify-between pl-3 lg:pl-5 gap-3">
+            {FooterLink2.map((ele, i) => {
+              return (
+                <div key={i} className="w-[48%] lg:w-[30%] mb-7 lg:pl-0">
+                  <h1 className="text-richblack-50 font-semibold text-[16px]">
+                    {ele.title}
+                  </h1>
+                  <div className="flex flex-col gap-2 mt-2">
+                    {ele.links.map((link, index) => {
+                      return (
+                        <div
+                          key={index}
+                          className="text-[14px] cursor-pointer hover:text-richblack-50 transition-all duration-200"
+                        >
+                          <Link to={link.link}>{link.title}</Link>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
         </div>
-    )
-}
+      </div>
+
+      <div className="flex flex-row items-center justify-between w-11/12 max-w-maxContent text-richblack-400 mx-auto  pb-14 text-sm">
+        {/* Section 1 */}
+        <div className="flex justify-between lg:items-start items-center flex-col lg:flex-row gap-3 w-full">
+          <div className="flex flex-row">
+            {BottomFooter.map((ele, i) => {
+              return (
+                <div
+                  key={i}
+                  className={` ${
+                    BottomFooter.length - 1 === i
+                      ? ""
+                      : "border-r border-richblack-700 cursor-pointer hover:text-richblack-50 transition-all duration-200"
+                  } px-3 `}
+                >
+                  <Link to={ele.split(" ").join("-").toLocaleLowerCase()}>
+                    {ele}
+                  </Link>
+                </div>
+              );
+            })}
+          </div>
+
+          <div className="text-center">Made with ❤️ CodeHelp © 2023 Studynotion</div>
+        </div>
+      </div>
+    </div>
+  );
+};
 
 export default Footer;

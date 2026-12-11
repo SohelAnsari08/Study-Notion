@@ -3,12 +3,12 @@ const express = require("express")
 const router = express.Router()
 
 // import controllers
-const { capturePayment, verifySignature} = require("../controllers/Payment");
+const { capturePayment, verifySignature,sendPaymentSuccessEmail} = require("../controllers/Payment");
 const { auth, isInstructor, isStudent, isAdmin } = require("../middlewares/auth")
 
 // ROUTES
 router.post("/capturePayment", auth, isStudent, capturePayment)
 router.post("/verifyPayment",auth, isStudent, verifySignature)
-// router.post("/sendPaymentSuccessEmail", auth, isStudent, sendPaymentSuccessEmail);
+router.post("/sendPaymentSuccessEmail", auth, isStudent, sendPaymentSuccessEmail);
 
-module.exports = router
+module.exports = router;
