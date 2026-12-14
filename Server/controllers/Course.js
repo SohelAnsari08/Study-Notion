@@ -8,7 +8,6 @@ const { convertSecondsToDuration } = require("../utils/secToDuration")
 require("dotenv").config();
 
 
-
 // create course handeler function
 exports.createCourse = async(req, res) => {
     try{
@@ -106,7 +105,6 @@ exports.createCourse = async(req, res) => {
     }
 }
 
-
 // edit a course
 exports.editCourse = async (req, res) => {
   try {
@@ -191,7 +189,6 @@ exports.editCourse = async (req, res) => {
   }
 }
 
-
 //getallcourses handeler function
 exports.getAllCourses = async(req, res) => {
     try{
@@ -229,6 +226,7 @@ exports.getCoursesDetails = async(req, res) => {
     try{
         // get ID
         const {courseId} = req.body;
+        console.log(courseId);
         const coursesDetails = await Course.findById(courseId)
                                  .populate(
                                     {
@@ -371,7 +369,6 @@ exports.getInstructorCourses = async (req, res) => {
     })
   }
 }
-
 
 // Delete Course
 exports.deleteCourse = async (req, res) => {

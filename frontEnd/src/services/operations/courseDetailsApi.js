@@ -48,6 +48,7 @@ export const fetchCourseDetails = async (courseId) => {
   //   dispatch(setLoading(true));
   let result = null
   try {
+    console.log("CourseID:",courseId);
     const response = await apiConnector("POST", COURSE_DETAILS_API, {
       courseId,
     })

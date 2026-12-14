@@ -38,8 +38,8 @@ export function updateProfilePicture(token, formData){
     } 
 }
 
-export function getUserEnrolledCourses(token){
-    return async() => {
+export async function getUserEnrolledCourses(token){
+        // console.log("Started");
         const toasId = toast.loading("Loading");
         let result = [];
         try{
@@ -52,20 +52,21 @@ export function getUserEnrolledCourses(token){
                     Authorization : `Bearer ${token}`
                 }
             )
-
+            
             // console.log("GET_USER_ENROLLEDCOURSES_API response:", response)
 
             if(!response.data.success){
                 throw new Error(response.data.message);
             }
-            
-            result = response.data.data;
+            // console.log("result:",response.data.data.courses);
+            result = response.data.data.courses;
         }catch(error){
             console.log("Error in Getting USER_ENROLLED_COURSES:", error.message);
             toast.error("Could Not Get Enrolled Courses");
         }finally{
             toast.dismiss(toasId);
+            // console.log("result:",result);
             return result;
         }
-    }
+    
 }

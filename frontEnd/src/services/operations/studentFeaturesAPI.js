@@ -25,9 +25,8 @@ function loadScript(src){
     } )
 }
 
-export async function buyCourse(token,courses,userDetails,navigate,dispatch) {
+export async function BuyCourse(token,courses,userDetails,navigate,dispatch) {
     const toastId = toast.loading("Loading...");
-
     try{
         // load the script
         const res = await loadScript("https://checkout.razorpay.com/v1/checkout.js");
@@ -46,13 +45,13 @@ export async function buyCourse(token,courses,userDetails,navigate,dispatch) {
                 Authorization: `Bearer ${token}`
             }
         )
-        
+        // console.log('orderResponse:',orderResponse);
         if(!orderResponse || !orderResponse?.data?.success){
             throw new Error("Payment Failed" || orderResponse?.data?.message);
         }
         console.log("orderresponse:",orderResponse);
         const option = {
-            key: process.env.RAZORPAY_KEY,
+            key: process.env.REACT_APP_RAZORPAY_KEY,
             currency:orderResponse.data.paymentResponse.currency,
             amount:`${orderResponse.data.paymentResponse.amount}`,
             order_id:orderResponse.data.paymentResponse.id,
@@ -72,10 +71,22 @@ export async function buyCourse(token,courses,userDetails,navigate,dispatch) {
                 console.log("Mail sended");
             },
         }
+        
+        const paymentObject = new window.Razorpay(option);
+
+        paymentObject.open();
+        paymentObject.on("payment failed", function(response){
+          toast.error("Payment Failed");
+          console.log(response.error);
+        })
+
+        // console.log("option:",option);
 
     }catch(err){
+        if(err.response.status === 400)
+            toast.error(err.response.data.message);
         console.log("Payment error:",err.message);
-        toast.error("Could not make payment");
+        toast.error("Could not make payment",);
     }finally{
         toast.dismiss(toastId);
     }

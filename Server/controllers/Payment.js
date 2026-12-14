@@ -13,7 +13,7 @@ exports.capturePayment = async(req,res) => {
   try{
     const {courses} = req.body;
     const userId = req.user.id;
-
+    console.log("courses:",courses);
     if(courses.length == 0){
       return res.json({
         success: false,
@@ -28,6 +28,7 @@ exports.capturePayment = async(req,res) => {
         try{
           course = await Course.findById(course_id);
           if(!course){
+            console.log("Here");
             return res.status(400).json({
               success: false,
               message: "Could not find the course"
@@ -36,6 +37,7 @@ exports.capturePayment = async(req,res) => {
           
           const uid = new mongoose.Types.ObjectId(userId);
           if(course.studentEnrolled.includes(uid)){
+            console.log('Already buyed');
             return res.status(400).json({
               success: false,
               message: "Student already Enrolled"
@@ -130,8 +132,6 @@ exports.verifySignature = async(req,res) => {
     })
   }
 }
-
-
 
 // Send Payment Success Email
 exports.sendPaymentSuccessEmail = async (req, res) => {

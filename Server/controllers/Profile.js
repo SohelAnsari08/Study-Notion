@@ -212,7 +212,7 @@ exports.getEnrolledCourses = async(req, res) => {
                 message: `Could not find user with if ${userId}`
             })
         }
-
+        userDetails.password = undefined;
         return res.status(200).json({
             success: true,
             message: "Successfully fetched Enrolled courses",
