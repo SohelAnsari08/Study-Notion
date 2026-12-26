@@ -204,7 +204,17 @@ exports.getEnrolledCourses = async(req, res) => {
         const userId = req.user.id;
         const userDetails = await User.findOne({
             _id: userId,
-        }).populate("courses").exec();
+        })
+        .populate({
+            path: "courses",
+            populate: {
+                path: "courseContent",
+                populate:{
+                    path: "subSection"
+                }
+            },
+        })
+        .exec();
 
         if(!userDetails){
             return res.status(404).json({
@@ -233,7 +243,7 @@ exports.instructorDashboard = async (req, res) => {
     const courseDetails = await Course.find({ instructor: req.user.id })
 
     const courseData = courseDetails.map((course) => {
-      const totalStudentsEnrolled = course.studentsEnroled.length
+      const totalStudentsEnrolled = course.studentEnrolled.length
       const totalAmountGenerated = totalStudentsEnrolled * course.price
 
       // Create a new object with the additional fields
@@ -252,7 +262,7 @@ exports.instructorDashboard = async (req, res) => {
     res.status(200).json({ courses: courseData })
   } catch (error) {
     console.error(error)
-    res.status(500).json({ message: "Server Error" })
+    res.status(500).json({ message: "Internal Server Error" })
   }
 }
 

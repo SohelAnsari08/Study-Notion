@@ -70,3 +70,33 @@ export async function getUserEnrolledCourses(token){
         }
     
 }
+
+export async function getInstructorData(token){
+    const toasId = toast.loading("Loading....");
+    let result = [];
+    try{
+
+        const response = await apiConnector(
+            "GET",
+            profileEndpoints.GET_USER_ENROLLEDCOURSES_API,
+            null,
+            {
+                Authorization : `Bearer ${token}`
+            }
+        )
+        // console.log("GET-INSTRUCTORDATA API RESPONSE.....:",response);
+        if(!response)
+            throw new Error("error in getIntructor API");
+        
+        // console.log(response?.data?.data?.courses);
+
+        result = response?.data?.data?.courses;
+        
+    }catch(error){
+        console.log("GetIntructorData API Error.....",error.message);
+        toast.error(error.message);
+    }finally{
+        toast.dismiss(toasId);
+        return result;
+    }
+}

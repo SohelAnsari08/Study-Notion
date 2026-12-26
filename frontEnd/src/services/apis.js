@@ -60,6 +60,7 @@ export const settingsEndpoints = {
   UPDATE_PROFILE_API: BASE_URL + "/profile/updateProfile",
   CHANGE_PASSWORD_API: BASE_URL + "/auth/changepassword",
   DELETE_PROFILE_API: BASE_URL + "/profile/deleteProfile",
+  GET_INSTRUCTOR_DATA_API: BASE_URL + "/profile/instructorDashboard"
 }
 
 // CATALOG PAGE DATA

@@ -9,6 +9,7 @@ import LearningLanquageSection from "../components/core/Homepage/LearningLanguag
 import InstructorSection from "../components/core/Homepage/InstructorSection";
 import ExploreMore from "../components/core/Homepage/ExploreMore";
 import Footer from "../components/common/footer";
+import ReviewSlider from "../components/common/ReviewSlider";
 
 const Home = () => {
     return(
@@ -195,11 +196,12 @@ const Home = () => {
             {/* Section 3 */}
             <div className="w-11/12  max-w-maxContent mx-auto flex flex-col items-center gap-8 bg-richblack-900 text-white">
 
-                   <InstructorSection/>
+                <InstructorSection/>
 
-                   <h1 className="text-center text-4xl font-semibold mt-10">Review from other Learners</h1> 
+                <h1 className="text-center text-4xl font-semibold mt-10">Review from other Learners</h1> 
 
-
+                <ReviewSlider/> 
+                
             </div>
 
 

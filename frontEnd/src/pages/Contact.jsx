@@ -1,4 +1,6 @@
 
+import Footer from "../components/common/footer";
+import ReviewSlider from "../components/common/ReviewSlider";
 import ContactDetails from "../components/core/ContactUs/ContactDetails";
 import ContactForm from "../components/core/ContactUs/ContactForm";
 
@@ -21,9 +23,9 @@ const ContactUs = () => {
                 <h1 className="text-center text-4xl font-semibold mt-8">
                 Reviews from other learners
                 </h1>
-                {/* <ReviewSlider /> */}
+                <ReviewSlider/>
             </div>
-            {/* <Footer /> */}
+            <Footer/>
         </div>
     )
 }

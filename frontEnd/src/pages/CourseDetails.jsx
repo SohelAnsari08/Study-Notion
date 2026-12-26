@@ -16,6 +16,7 @@ import { fetchCourseDetails } from "../services/operations/courseDetailsAPI"
 import { BuyCourse } from "../services/operations/studentFeaturesAPI"
 import GetAvgRating from "../utils/avgRating"
 import Error from "./Error"
+import IconBtn from "../components/common/IconBtn"
 
 function CourseDetails() {
   const { user } = useSelector((state) => state.profile)
@@ -184,14 +185,19 @@ function CourseDetails() {
               <p className="space-x-3 pb-4 text-3xl font-semibold text-richblack-5">
                 Rs. {price}
               </p>
-
-              <button className="yellowButton" onClick={handleBuyCourse}>
-                Buy Now
-              </button>
-
-              <button className="blackButton">
-                Add to Cart
-              </button>
+            
+              <IconBtn
+                text={"Buy Now"}
+                onClick={handleBuyCourse}
+                className={"w-full justify-center"}
+              />
+              
+              <IconBtn
+                text={"Add to Cart"}
+                onClick={handleBuyCourse}
+                className={"w-full justify-center"}
+              />
+             
             </div>
           </div>
 

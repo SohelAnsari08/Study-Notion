@@ -7,10 +7,18 @@ exports.updateCourseProgress = async (req, res) => {
   const { courseId, subsectionId } = req.body
   const userId = req.user.id
 
+  if(!courseId || !subsectionId || !userId){
+    return res.status(400).json({
+      success: false,
+      message:"Missing Data"
+    })
+  }
+
   try {
     // Check if the subsection is valid
     const subsection = await SubSection.findById(subsectionId)
     if (!subsection) {
+      console.log('Missing subsection')
       return res.status(404).json({ error: "Invalid subsection" })
     }
 
@@ -20,11 +28,17 @@ exports.updateCourseProgress = async (req, res) => {
       userId: userId,
     })
 
+    console.log("courseProgress:",courseProgress);
     if (!courseProgress) {
-      // If course progress doesn't exist, create a new one
-      return res.status(404).json({
-        success: false,
-        message: "Course progress Does Not Exist",
+      courseProgress = await CourseProgress.create({
+        courseID: courseId,
+        userId: userId,
+        completedVideos: [subsectionId],
+      })
+
+      return res.status(200).json({ 
+        success:true,
+        message: "Course progress updated", 
       })
     } else {
       // If course progress exists, check if the subsection is already completed

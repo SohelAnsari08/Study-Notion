@@ -155,7 +155,6 @@ export function getPasswordResetToken(email, setEmailSent){
     }
 }
 
-
 export function resetPassword(password, confirmPassword, token){
     return async(dispatch) => {
         dispatch(setLoading(true));

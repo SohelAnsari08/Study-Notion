@@ -9,6 +9,7 @@ import { useNavigate } from "react-router-dom"
 
 import { addToCart } from "../../../slices/cartSlice"
 import { ACCOUNT_TYPE } from "../../../utils/constants"
+import IconBtn from "../../common/IconBtn"
 
 function CourseDetailsCard({ course, setConfirmationModal, handleBuyCourse }) {
   const { user } = useSelector((state) => state.profile)
@@ -75,7 +76,7 @@ function CourseDetailsCard({ course, setConfirmationModal, handleBuyCourse }) {
 
         <div className="flex flex-col gap-4">
           <button
-            className="yellowButton"
+            className="flex justify-center bg-yellow-50 cursor-pointer gap-x-2 rounded-md py-2 px-5 font-semibold text-richblack-900"
             onClick={
               isEnrolled
                 ? () => navigate("/dashboard/enrolled-courses")
@@ -86,9 +87,10 @@ function CourseDetailsCard({ course, setConfirmationModal, handleBuyCourse }) {
           </button>
 
           {!isEnrolled && (
+
             <button
               onClick={handleAddToCart}
-              className="blackButton"
+              className="flex justify-center bg-yellow-50 cursor-pointer gap-x-2 rounded-md py-2 px-5 font-semibold text-richblack-900"
             >
               Add to Cart
             </button>

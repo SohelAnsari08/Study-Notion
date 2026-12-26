@@ -12,9 +12,13 @@ exports.createRating = async(req, res) => {
         const {courseId,rating, reviews} = req.body;
         // user id
         const userId = req.user.id;
-
+        // console.log("CourseId:",courseId);
+        // console.log("rating:",rating);
+        // console.log("reviews:",reviews);
+        // console.log("UserId",userId);
         // validation
-        if(!rating || !reviews || userId || courseId){
+        if(!rating || !reviews || !userId || !courseId){
+            // console.log("Missing data");
             return res.status(400).json({
                 success: false,
                 message: "Missing Data"

@@ -18,13 +18,16 @@ import Setting from "./components/core/Dashboard/Settings/Setting";
 import EnrolledCourses from "./components/core/Dashboard/EnrolledCourses";
 import Cart from "./components/core/Dashboard/Cart/Cart"
 import { useSelector } from "react-redux";
-import { useEffect } from "react";
 import {ACCOUNT_TYPE} from "./utils/constants"
 import AddCourse from "./components/core/Dashboard/AddCourse/Index";
 import MyCourses from "./components/core/Dashboard/MyCourse";
 import EditCourse from "./components/core/Dashboard/EditCourse";
 import Catalog from "./pages/Catalog";
 import CourseDetails from "./pages/CourseDetails";
+import ViewCourse from "./pages/ViewCourse";
+import VideoDetails from "./components/core/ViewCourse/VideoDetails";
+import ReviewSlider from "./components/common/ReviewSlider";
+import Instructor from "./components/core/Dashboard/InstructorDashboard/Instructor";
 
 const App = () => {
 
@@ -46,7 +49,7 @@ const App = () => {
                 <Route path="/" element={<Home/>} />
                 <Route path="/about" element={<Aboutus/>}/>
                 <Route path="/contact" element={<Contact />} />
-
+                <Route path="/ratingandReviews" element={<ReviewSlider/>} />
                 {/* Auth Pages */}
                 <Route 
                     path="/login" 
@@ -122,6 +125,7 @@ const App = () => {
                             <>
                                 <Route path="/dashboard/add-course" element={<AddCourse/> }/>
                                 <Route path="/dashboard/my-courses" element={<MyCourses/>} />
+                                <Route path="/dashboard/instructor" element={<Instructor/>} />
                                 <Route
                                     path="dashboard/edit-course/:courseId"
                                     element={<EditCourse />}
@@ -130,6 +134,27 @@ const App = () => {
                         )
                     }
 
+
+                </Route>
+
+                <Route element={
+                    <PrivateRoute>
+                        <ViewCourse/>
+                    </PrivateRoute>
+                }
+                >
+                    {
+                        user?.accountType === ACCOUNT_TYPE.STUDENT && (
+                            <>
+                                <Route 
+                                    path="view-course/:courseId/section/:sectionId/sub-section/:subSectionId"
+                                    element={<VideoDetails/>}
+                                />
+                            </>
+
+                        )
+
+                    }
 
                 </Route>
 
