@@ -16,7 +16,6 @@ const VideoDetails = () => {
 //   console.log("sectionId:",sectionId);
 //   console.log("subSectionId:",subSectionId);
   const navigate = useNavigate()
-  const location = useLocation()
   const playerRef = useRef(null)
   const dispatch = useDispatch()
   const { token } = useSelector((state) => state.auth)

@@ -3,8 +3,8 @@ import { useSelector } from "react-redux"
 import { useParams } from "react-router-dom"
 
 import Footer from "../components/common/footer"
-import Course_Card from "../components/core/Catalog/Course_Card"
-import Course_Slider from "../components/core/Catalog/Course_Slider"
+import CourseCard from "../components/core/Catalog/Course_Card"
+import CourseSlider from "../components/core/Catalog/Course_Slider"
 import { apiConnector } from "../services/apiConnector"
 import { categories } from "../services/apis"
 import { getCatalogPageData } from "../services/operations/pageAndComponntDatas"
@@ -174,7 +174,7 @@ function Catalog() {
         </div>
 
         <div>
-          <Course_Slider Courses={sortedCourses} />
+          <CourseSlider Courses={sortedCourses} />
         </div>
       </div>
 
@@ -191,7 +191,7 @@ function Catalog() {
               </div>
 
               <div className="py-8">
-                <Course_Slider Courses={category.course} />
+                <CourseSlider Courses={category.course} />
               </div>
             </div>
           )
@@ -206,7 +206,7 @@ function Catalog() {
         <div className="py-8">
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
             {mostSellingCourses.slice(0, 4).map((course, i) => (
-              <Course_Card
+              <CourseCard
                 course={course}
                 key={course._id || i}
                 Height={"h-[400px]"}
