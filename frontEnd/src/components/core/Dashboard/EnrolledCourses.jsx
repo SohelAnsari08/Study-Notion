@@ -14,7 +14,7 @@ const EnrolledCourses = () => {
     const getEnrolledCourses = async() => {
         try{
             const response = await getUserEnrolledCourses(token);
-            console.log("response:",response);
+            // console.log("response:",response);
             // console.log(response[0].courseContent[0].subsection[0]);
             setEnrolledCourses(response);
         }catch(error){

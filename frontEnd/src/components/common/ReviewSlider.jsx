@@ -27,16 +27,16 @@ function ReviewSlider() {
         "GET",
         ratingsEndpoints.REVIEWS_DETAILS_API
       )
-      console.log(data);
+      // console.log(data);
       if (data?.success) {
-        console.log("Success:",data?.success);
+        // console.log("Success:",data?.success);
         setReviews(data?.allRating)
       }
     })()
   }, [])
 
-  if(reviews)
-    console.log("Reviews:",reviews);
+  // if(reviews)
+    // console.log("Reviews:",reviews);
 
 //   console.log("Reviews:",reviews);
 

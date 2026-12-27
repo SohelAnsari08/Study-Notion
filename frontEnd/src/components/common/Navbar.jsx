@@ -23,7 +23,7 @@ const Navbar = () => {
 
     const fetchSubLinks = async() => {
             try{
-                console.log("API: ",categories.CATEGORIES_API);
+                // console.log("API: ",categories.CATEGORIES_API);
                 const result =await apiConnector("GET", categories.CATEGORIES_API);
                 // console.log("result come");
                 // console.log(result.data.getAllCategory);

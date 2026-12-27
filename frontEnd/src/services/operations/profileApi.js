@@ -20,7 +20,7 @@ export function updateProfilePicture(token, formData){
 
             )
 
-            console.log("Response:", response);
+            // console.log("Response:", response);
 
             if(!response.data.success){
                 throw new Error(response.data.message);

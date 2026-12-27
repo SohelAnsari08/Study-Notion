@@ -12,7 +12,7 @@ export function sendOtp(email, navigate){
         try{
             const response = await apiConnector("POST", authEndpoints.SENDOTP_API, {email,});
             
-            console.log("SENDOTP API RESPONSE:", response);
+            // console.log("SENDOTP API RESPONSE:", response);
 
             if(!response.data.success){
                 throw new Error(response.data.message);
@@ -55,7 +55,7 @@ export function signUp(
                 otp
             });
 
-            console.log("SignUp_API Response:", response);
+            // console.log("SignUp_API Response:", response);
 
             if(!response.data.success){
                 throw new Error(response.data.message);
@@ -89,7 +89,7 @@ export function login(email, password, navigate) {
         password,
       })
 
-      console.log("LOGIN API RESPONSE............", response)
+    //   console.log("LOGIN API RESPONSE............", response)
 
       if (!response.data.success) {
         throw new Error(response.data.message)
@@ -134,7 +134,7 @@ export function getPasswordResetToken(email, setEmailSent){
      try{
         const response = await apiConnector("POST", authEndpoints.RESETPASSTOKEN_API, {email,});
 
-        console.log("Reset Password Token Response:", response);
+        // console.log("Reset Password Token Response:", response);
 
         if(!response.data.success){
             throw new Error(response.data.message);
@@ -161,7 +161,7 @@ export function resetPassword(password, confirmPassword, token){
         try{
             const response = await apiConnector("POST", authEndpoints.RESETPASSWORD_API, {password, confirmPassword, token});
 
-            console.log("Reset Password:", response);
+            // console.log("Reset Password:", response);
 
             if(!response.data.success){
                 throw new Error(response.data.message);

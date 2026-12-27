@@ -11,11 +11,11 @@ const CodeBlocks = ({
             {/* Section 1 */}
             <div className="w-[50%] flex flex-col gap-8">
 
-                <p className="text-left  text-4xl font-semibold text-white">{heading}</p>
+                <div className="text-left  text-4xl font-semibold text-white">{heading}</div>
                 
-                <p className="text-richblack-300 font bold">
+                <div className="text-richblack-300 font bold">
                     {subHeading}
-                </p>
+                </div>
 
                 <div className="mt-8 flex flex-row gap-7">
 
