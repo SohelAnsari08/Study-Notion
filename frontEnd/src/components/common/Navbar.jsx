@@ -2,14 +2,13 @@ import { Link, matchPath } from "react-router-dom";
 import Logo from "../../assets/Logo/Logo-Full-Light.png";
 import {NavbarLinks} from "../../data/navbar-links";
 import { useLocation } from "react-router-dom";
-import { useDispatch, useSelector } from "react-redux";
 import { AiOutlineShoppingCart } from "react-icons/ai";
 import ProfileDropDown from "../core/Auth/ProfileDropDown";
 import { useEffect, useState } from "react";
 import { apiConnector } from "../../services/apiConnector";
 import { categories } from "../../services/apis";
 import { IoIosArrowDown } from "react-icons/io";
-
+import { useSelector } from "react-redux";
 
 
 
@@ -47,7 +46,7 @@ const Navbar = () => {
 
                 {/* Image */}
                 <Link to={"/"}>
-                    <img src={Logo} />
+                    <img src={Logo} alt="logo" />
                 </Link>
 
                 {/* Nav Links */}

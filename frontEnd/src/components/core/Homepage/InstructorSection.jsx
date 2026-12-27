@@ -10,7 +10,7 @@ const InstructorSection = () => {
             <div className="flex gap-16 mt-16">
 
                 <div className="w-[45%]">
-                    <img src={Instructor} className="shadow-[-20px_-20px_0px_0px_rgba(255,255,255,1)]" />
+                    <img src={Instructor} alt="" className="shadow-[-20px_-20px_0px_0px_rgba(255,255,255,1)]" />
                 </div>
 
                 <div className="flex flex-col gap-10 justify-center w-[45%]">

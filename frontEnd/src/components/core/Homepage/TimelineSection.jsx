@@ -49,7 +49,7 @@ const TimelineSection = () => {
                                     <div className="flex flex-col gap-2 items-center ">
                                         <div className="bg-white flex shadow-md items-center justify-center rounded-full w-[50px] h-[50px] ">
 
-                                            <img src={element.logo}/>
+                                            <img src={element.logo} alt=""/>
                                         </div>
                                         {   element.line &&
                                             <div className="w-[1px] h-[50px] border border-richblack-100 border-dotted "></div>
@@ -72,7 +72,7 @@ const TimelineSection = () => {
                 {/* Right Part */}
                 <div className="relative">
                     <div className="w-[90%] my-12 shadow-[-10px_-5px_50px_0px_rgba(255,255,255,1)] shadow-blue-500">
-                        <img src={timelineImg} className="shadow-[20px_20px_0px_0px_rgba(255,255,255,1)]"/>
+                        <img src={timelineImg} alt="" className="shadow-[20px_20px_0px_0px_rgba(255,255,255,1)]"/>
                     </div>
 
                     <div className="flex py-9 px-8  justify-between uppercase text-white absolute bg-caribbeangreen-700 bottom-[-15px] left-[4.5%]">

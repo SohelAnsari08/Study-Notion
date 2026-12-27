@@ -1,4 +1,3 @@
-import { useDispatch } from "react-redux";
 import { matchPath, NavLink, useLocation } from "react-router-dom";
 import * as Icons from "react-icons/vsc"
 
@@ -6,7 +5,6 @@ const SidebarLinks = ({link}) => {
 
     const Icon = Icons[link.icon];
     const location = useLocation();
-    const dispatch = useDispatch();
 
     const matchRoute = (route) => {
         return matchPath({path:route}, location.pathname );

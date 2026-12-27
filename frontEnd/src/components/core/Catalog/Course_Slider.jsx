@@ -5,7 +5,7 @@ import { Autoplay, Pagination } from "swiper/modules"
 import "swiper/css"
 import "swiper/css/pagination"
 
-import Course_Card from "./Course_Card"
+import CourseCard from "./Course_Card"
 
 function Course_Slider({ Courses }) {
   return (
@@ -34,7 +34,7 @@ function Course_Slider({ Courses }) {
         >
           {Courses.map((course) => (
             <SwiperSlide key={course._id}>
-              <Course_Card
+              <CourseCard
                 course={course}
                 Height={"h-[250px]"}
               />

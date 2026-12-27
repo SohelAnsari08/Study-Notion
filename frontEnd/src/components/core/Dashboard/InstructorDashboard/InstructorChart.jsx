@@ -5,18 +5,18 @@ import { Pie } from "react-chartjs-2"
 
 Chart.register(...registerables)
 
+const chartColors = [
+  "#22C55E",
+  "#A3E635",
+  "#3B82F6",
+  "#F97316",
+  "#A855F7",
+  "#EC4899",
+  "#06B6D4",
+]
+
 export default function InstructorChart({ courses = [] }) {
   const [currChart, setCurrChart] = useState("students")
-
-  const chartColors = [
-    "#22C55E",
-    "#A3E635",
-    "#3B82F6",
-    "#F97316",
-    "#A855F7",
-    "#EC4899",
-    "#06B6D4",
-  ]
 
   // Prepare chart data
   const chartData = useMemo(() => {
@@ -104,8 +104,6 @@ export default function InstructorChart({ courses = [] }) {
 
   return (
     <div className="flex min-w-0 flex-1 flex-col rounded-xl bg-richblack-800 p-6 shadow-md">
-
-      {/* Heading */}
       <div className="mb-5">
         <h2 className="text-lg font-bold text-richblack-5">
           Visualize
@@ -115,7 +113,6 @@ export default function InstructorChart({ courses = [] }) {
         </p>
       </div>
 
-      {/* Chart Toggle */}
       <div className="mb-5 flex w-fit items-center gap-2 rounded-lg bg-richblack-900 p-1">
         <button
           onClick={() => setCurrChart("students")}
@@ -140,15 +137,10 @@ export default function InstructorChart({ courses = [] }) {
         </button>
       </div>
 
-      {/* Chart Area */}
       <div className="relative flex min-h-[280px] flex-1 items-center justify-center">
-
         {hasData ? (
           <div className="h-[320px] w-full max-w-[480px]">
-            <Pie
-              data={activeData}
-              options={options}
-            />
+            <Pie data={activeData} options={options} />
           </div>
         ) : (
           <div className="flex flex-col items-center justify-center text-center">
@@ -162,7 +154,6 @@ export default function InstructorChart({ courses = [] }) {
             </p>
           </div>
         )}
-
       </div>
     </div>
   )

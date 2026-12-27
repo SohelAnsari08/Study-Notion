@@ -7,7 +7,7 @@ import FoundingStory from "../assets/Images/FoundingStory.png"
 import StatsComponenet from "../components/core/Aboutus/StatsComponent";
 import LearningGrid from "../components/core/Aboutus/LearningGrid";
 import ContactFormSection from "../components/core/Aboutus/ContactFormSection";
-import Footer from "../components/common/footer";
+
 
 const Aboutus = () => {
     return(

@@ -19,7 +19,7 @@ const VerifyEmail = () => {
             navigate("/signup")
         }
         // console.log("signupData:",signupData);
-    }, []);
+    }, [signupData,navigate]);
 
     const handleOnSubmit = (e) => {
         e.preventDefault();

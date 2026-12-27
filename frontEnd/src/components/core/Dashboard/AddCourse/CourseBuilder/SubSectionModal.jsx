@@ -25,7 +25,6 @@ export default function SubSectionModal({
     register,
     handleSubmit,
     setValue,
-    getValues,
     formState: { errors },
   } = useForm({
     defaultValues: {
